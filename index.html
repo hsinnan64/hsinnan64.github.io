@@ -77,7 +77,7 @@ body {
 }
 .wrap {
     width: 100%;
-    max-width: 1040px;
+    max-width: 1152px;
 }
 .top-bar {
     display: flex;
@@ -96,7 +96,7 @@ body {
 .lang button:hover { color: #fff; }
 .lang button.on { background: #22d3ee; color: #020617; }
 
-/* 左右雙卡 RWD 網格（手機 1 欄、平板／桌機 2 欄） */
+/* RWD 網格（手機 1 欄、平板 2 欄、桌機 3 欄） */
 .grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -105,7 +105,13 @@ body {
 @media (min-width: 768px) {
     .grid {
         grid-template-columns: 1fr 1fr;
-        gap: 22px;
+        gap: 20px;
+    }
+}
+@media (min-width: 1024px) {
+    .grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 20px;
     }
 }
 .card {
@@ -170,6 +176,11 @@ li::before {
     box-shadow: 0 4px 14px rgba(34, 211, 238, 0.28);
 }
 .go.secondary:hover { filter: brightness(1.08); }
+.go.tertiary {
+    background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1917;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+}
+.go.tertiary:hover { filter: brightness(1.08); }
 
 /* 頁尾與致謝提醒條 */
 .footer-wrap {
@@ -229,6 +240,17 @@ li::before {
             <ul id="feat2"></ul>
             <a class="go secondary" id="go2" href="/darts/dashboard.html"></a>
         </section>
+
+        <!-- 第三卡：DARTS 鏢友最高等級 -->
+        <section class="card">
+            <div class="card-head">
+                <div class="brand-icon" aria-hidden="true">🏆</div>
+                <h2 class="card-title">DARTS<span id="t3">鏢友最高等級</span></h2>
+            </div>
+            <p class="tag" id="tag3"></p>
+            <ul id="feat3"></ul>
+            <a class="go tertiary" id="go3" href="/darts/rating.html"></a>
+        </section>
     </main>
 
     <div class="footer-wrap">
@@ -259,6 +281,9 @@ li::before {
             t2: "實戰戰術儀表板", tag2: "純離線飛鏢計分、官方等級與結鏢算牌工具",
             f2: ["支援 Count-Up、01 賽制（301/501/701）與 Cricket", "內建單倍／雙倍結鏢表", "供練習與賽後復盤，正式比賽請勿使用"],
             go2: "進入實戰戰術儀表板",
+            t3: "鏢友最高等級", tag3: "純本機儲存的個人鏢友官方最高等級紀錄本",
+            f3: ["支援自訂分類（如認識、台南）與快速搜尋排序", "可設本機密碼鎖，資料只存個人裝置不上傳", "支援批次貼上匯入與 JSON 備份還原"],
+            go3: "進入鏢友最高等級",
             help: "使用說明", privacy: "隱私權政策", sponsor: "贊助支持",
             mp: "姿態辨識由 Google MediaPipe 提供（Apache License 2.0）",
             thanks: "特別感謝國立清華大學 胡敏君（Anita）老師的指導與建議",
@@ -274,6 +299,9 @@ li::before {
             t2: "Tactics Dashboard", tag2: "Offline dart scorer, official rating calculator & checkout guide",
             f2: ["Supports Count-Up, 01 Games (301/501/701) & Cricket", "Built-in Open / Double Out checkout charts", "For practice and post-match review only — do not use in official matches"],
             go2: "Open Tactics Dashboard",
+            t3: "Player Rating Book", tag3: "Private local notebook for tracking friends' highest ratings",
+            f3: ["Custom categories, search & sorting on any device", "Optional local PIN lock — data stays only on your device", "Batch paste import & JSON backup/restore"],
+            go3: "Open Rating Book",
             help: "Help", privacy: "Privacy Policy", sponsor: "Support",
             mp: "Pose recognition powered by Google MediaPipe (Apache License 2.0)",
             thanks: "Special thanks to Prof. 胡敏君 (Anita), National Tsing Hua University, for her guidance and advice",
@@ -289,6 +317,9 @@ li::before {
             t2: "戦術ダッシュボード", tag2: "オフライン採点・公式レーティング・アレンジ表ツール",
             f2: ["Count-Up、01（301/501/701）、Cricket に対応", "オープン／ダブルアウト表を内蔵", "普段の練習・試合後の振り返り用（公式試合では使用しないでください）"],
             go2: "戦術ダッシュボードを開く",
+            t3: "最高レーティング帳", tag3: "端末内保存のプライベート・レーティング記録ツール",
+            f3: ["自由なカテゴリ分け・検索・並び替えに対応", "ローカルパスコードロック対応（外部送信なし）", "一括ペースト取込＆JSONバックアップ復元"],
+            go3: "最高レーティング帳を開く",
             help: "使い方", privacy: "プライバシーポリシー", sponsor: "支援する",
             mp: "姿勢認識は Google MediaPipe を使用（Apache License 2.0）",
             thanks: "国立清華大学 胡敏君（Anita）先生のご指導とご助言に感謝いたします",
@@ -304,6 +335,9 @@ li::before {
             t2: "전술 대시보드", tag2: "오프라인 다트 점수판 · 공식 레이팅 · 체크아웃 가이드",
             f2: ["Count-Up, 01 게임(301/501/701), Cricket 지원", "오픈 / 더블 아웃 체크아웃 표 내장", "연습 및 경기 후 복기 전용 (공식 경기에서는 사용하지 마세요)"],
             go2: "전술 대시보드 열기",
+            t3: "최고 레이팅 기록", tag3: "기기 내 전용 개인 다트 친구 최고 레이팅 기록장",
+            f3: ["사용자 지정 카테고리, 검색 및 정렬 지원", "로컬 비밀번호 잠금 지원 (서버 전송 없음)", "일괄 붙여넣기 및 JSON 백업/복원"],
+            go3: "최고 레이팅 기록 열기",
             help: "도움말", privacy: "개인정보처리방침", sponsor: "후원하기",
             mp: "자세 인식은 Google MediaPipe로 제공됩니다 (Apache License 2.0)",
             thanks: "국립칭화대학교 胡敏君(Anita) 교수님의 지도와 조언에 감사드립니다",
@@ -331,10 +365,14 @@ li::before {
         document.getElementById("t2").textContent = d.t2;
         document.getElementById("tag2").textContent = d.tag2;
         document.getElementById("feat2").innerHTML = d.f2.map(function (x) { return "<li>" + x + "</li>"; }).join("");
-        var go1 = document.getElementById("go1"), go2 = document.getElementById("go2");
+        document.getElementById("t3").textContent = d.t3;
+        document.getElementById("tag3").textContent = d.tag3;
+        document.getElementById("feat3").innerHTML = d.f3.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+        var go1 = document.getElementById("go1"), go2 = document.getElementById("go2"), go3 = document.getElementById("go3");
         var help = document.getElementById("help"), privacy = document.getElementById("privacy"), sponsor = document.getElementById("sponsor");
         go1.textContent = d.go1; go1.href = "/darts/?lang=" + lang;
         go2.textContent = d.go2; go2.href = "/darts/dashboard.html?lang=" + lang;
+        go3.textContent = d.go3; go3.href = "/darts/rating.html";
         help.textContent = d.help; help.href = "/darts/help.html?lang=" + lang;
         privacy.textContent = d.privacy; privacy.href = "/darts/privacy.html?lang=" + lang;
         sponsor.textContent = d.sponsor; sponsor.href = "/darts/sponsor.html?lang=" + lang;
