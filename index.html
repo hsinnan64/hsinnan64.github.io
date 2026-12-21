@@ -77,7 +77,7 @@ body {
 }
 .wrap {
     width: 100%;
-    max-width: 1152px;
+    max-width: 1040px;
 }
 .top-bar {
     display: flex;
@@ -96,7 +96,7 @@ body {
 .lang button:hover { color: #fff; }
 .lang button.on { background: #22d3ee; color: #020617; }
 
-/* RWD 網格（手機 1 欄、平板 2 欄、桌機 3 欄） */
+/* 左右雙卡 RWD 網格（手機 1 欄、平板／桌機 2 欄） */
 .grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -105,13 +105,7 @@ body {
 @media (min-width: 768px) {
     .grid {
         grid-template-columns: 1fr 1fr;
-        gap: 20px;
-    }
-}
-@media (min-width: 1024px) {
-    .grid {
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 20px;
+        gap: 22px;
     }
 }
 .card {
@@ -176,11 +170,6 @@ li::before {
     box-shadow: 0 4px 14px rgba(34, 211, 238, 0.28);
 }
 .go.secondary:hover { filter: brightness(1.08); }
-.go.tertiary {
-    background: linear-gradient(135deg, #f59e0b, #d97706); color: #1c1917;
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
-}
-.go.tertiary:hover { filter: brightness(1.08); }
 
 /* 頁尾與致謝提醒條 */
 .footer-wrap {
@@ -239,17 +228,6 @@ li::before {
             <p class="tag" id="tag2"></p>
             <ul id="feat2"></ul>
             <a class="go secondary" id="go2" href="/darts/dashboard.html"></a>
-        </section>
-
-        <!-- 第三卡：DARTS 鏢友最高等級 -->
-        <section class="card">
-            <div class="card-head">
-                <div class="brand-icon" aria-hidden="true">🏆</div>
-                <h2 class="card-title">DARTS<span id="t3">鏢友最高等級</span></h2>
-            </div>
-            <p class="tag" id="tag3"></p>
-            <ul id="feat3"></ul>
-            <a class="go tertiary" id="go3" href="/darts/rating.html"></a>
         </section>
     </main>
 
@@ -365,14 +343,10 @@ li::before {
         document.getElementById("t2").textContent = d.t2;
         document.getElementById("tag2").textContent = d.tag2;
         document.getElementById("feat2").innerHTML = d.f2.map(function (x) { return "<li>" + x + "</li>"; }).join("");
-        document.getElementById("t3").textContent = d.t3;
-        document.getElementById("tag3").textContent = d.tag3;
-        document.getElementById("feat3").innerHTML = d.f3.map(function (x) { return "<li>" + x + "</li>"; }).join("");
-        var go1 = document.getElementById("go1"), go2 = document.getElementById("go2"), go3 = document.getElementById("go3");
+        var go1 = document.getElementById("go1"), go2 = document.getElementById("go2");
         var help = document.getElementById("help"), privacy = document.getElementById("privacy"), sponsor = document.getElementById("sponsor");
         go1.textContent = d.go1; go1.href = "/darts/?lang=" + lang;
         go2.textContent = d.go2; go2.href = "/darts/dashboard.html?lang=" + lang;
-        go3.textContent = d.go3; go3.href = "/darts/rating.html";
         help.textContent = d.help; help.href = "/darts/help.html?lang=" + lang;
         privacy.textContent = d.privacy; privacy.href = "/darts/privacy.html?lang=" + lang;
         sponsor.textContent = d.sponsor; sponsor.href = "/darts/sponsor.html?lang=" + lang;
